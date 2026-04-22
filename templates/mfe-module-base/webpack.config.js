@@ -2,34 +2,29 @@ const path = require('path')
 const webpack = require('webpack')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 const ModuleFederationPlugin = require('webpack/lib/container/ModuleFederationPlugin')
-const deps = require('./package.json').dependencies
 
-const isStandalone = process.env.STANDALONE === 'true'
 const mfePort = Number(process.env.MFE_PORT || __MFE_PORT__)
 
 function createSharedConfig() {
-  const baseStandaloneShared = {
-    singleton: true,
-    strictVersion: false,
-  }
-
-  const hostOnlyShared = {
-    singleton: true,
-    strictVersion: false,
-    import: false,
-    requiredVersion: false,
-  }
-
   return {
-    react: isStandalone
-      ? { ...baseStandaloneShared, requiredVersion: deps.react }
-      : hostOnlyShared,
-    'react-dom': isStandalone
-      ? { ...baseStandaloneShared, requiredVersion: deps['react-dom'] }
-      : hostOnlyShared,
-    'react-router-dom': isStandalone
-      ? { ...baseStandaloneShared, requiredVersion: deps['react-router-dom'] }
-      : hostOnlyShared,
+    react: {
+      singleton: true,
+      strictVersion: false,
+      import: false,
+      requiredVersion: false,
+    },
+    'react-dom': {
+      singleton: true,
+      strictVersion: false,
+      import: false,
+      requiredVersion: false,
+    },
+    'react-router-dom': {
+      singleton: true,
+      strictVersion: false,
+      import: false,
+      requiredVersion: false,
+    },
   }
 }
 
@@ -42,19 +37,6 @@ module.exports = {
   },
   resolve: {
     extensions: ['.js', '.jsx'],
-    alias: {
-      ...(isStandalone
-        ? {
-            'shell/useAuth': path.resolve(__dirname, 'src/__mocks__/shell/useAuth.js'),
-            'shell/api': path.resolve(__dirname, 'src/__mocks__/shell/api.js'),
-            'shell/eventBus': path.resolve(__dirname, 'src/__mocks__/shell/eventBus.js'),
-            'shell/errorReporter': path.resolve(
-              __dirname,
-              'src/__mocks__/shell/errorReporter.js',
-            ),
-          }
-        : {}),
-    },
   },
   module: {
     rules: [
@@ -71,7 +53,6 @@ module.exports = {
   },
   plugins: [
     new webpack.DefinePlugin({
-      'process.env.STANDALONE': JSON.stringify(process.env.STANDALONE || 'false'),
       'process.env.PREVIEW_SHELL_FRAME': JSON.stringify(
         process.env.PREVIEW_SHELL_FRAME || 'true',
       ),
@@ -79,7 +60,7 @@ module.exports = {
         process.env.REACT_APP_BACKEND_URL || 'http://localhost:4000',
       ),
       'process.env.REACT_APP_SHELL_URL': JSON.stringify(
-        process.env.REACT_APP_SHELL_URL || 'http://localhost:3000',
+        process.env.REACT_APP_SHELL_URL || 'http://localhost:6978',
       ),
     }),
     new ModuleFederationPlugin({
@@ -89,7 +70,7 @@ module.exports = {
         './App': './src/App',
       },
       remotes: {
-        shell: `shell@${process.env.REACT_APP_SHELL_URL || 'http://localhost:3000'}/remoteEntry.js`,
+        shell: `shell@${process.env.REACT_APP_SHELL_URL || 'http://localhost:6978'}/remoteEntry.js`,
       },
       shared: createSharedConfig(),
     }),

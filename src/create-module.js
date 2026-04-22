@@ -75,5 +75,4 @@ export async function createModule(argv) {
   console.log(`  1) cd ${targetDir}`)
   console.log('  2) npm install')
   console.log('  3) npm run start  (federated mode)')
-  console.log('     hoặc npm run standalone')
 }

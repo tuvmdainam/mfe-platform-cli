@@ -1,19 +1,22 @@
 {
   "name": "__MODULE_NAME__",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MFE remote module - __MODULE_TITLE__",
   "mfeName": "__MFE_SCOPE__",
   "mfePort": __MFE_PORT__,
   "scripts": {
     "start": "webpack serve --mode development",
-    "standalone": "cross-env STANDALONE=true webpack serve --mode development",
     "build": "webpack --mode production"
   },
   "dependencies": {
     "axios": "^1.7.9",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
     "react-router-dom": "^6.20.0"
+  },
+  "overrides": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@babel/core": "^7.26.0",
@@ -21,7 +24,6 @@
     "@babel/preset-react": "^7.26.3",
     "autoprefixer": "^10.4.20",
     "babel-loader": "^9.2.1",
-    "cross-env": "^7.0.3",
     "css-loader": "^7.1.2",
     "html-webpack-plugin": "^5.6.3",
     "postcss": "^8.5.1",

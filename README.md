@@ -1,11 +1,11 @@
-# @mfe/platform-cli
+# @tuvmdainam/mfe-cli
 
 CLI scaffold module cho kiến trúc Micro Frontend hiện tại.
 
 ## Usage
 
 ```bash
-npx @mfe/platform-cli create --name mod-payments --scope payments --port 3004
+npx @tuvmdainam/mfe-cli@latest create --name mod-payments --scope payments --port 3004
 ```
 
 ## Options
@@ -28,4 +28,12 @@ node bin/mfe.js create --name mod-sample --scope sample --port 3011 --dir /tmp
 1. Đăng nhập private registry.
 2. Tăng version.
 3. Publish package.
-4. Dev module dùng `npx @mfe/platform-cli create ...`.
+4. Dev module dùng `npx @tuvmdainam/mfe-cli@latest create ...`.
+
+Ví dụ publish:
+
+```bash
+cd /Users/tuvm/Desktop/Demo/micro-fe/mfe-platform-cli
+npm run check
+npm publish --registry=https://npm.pkg.github.com
+```

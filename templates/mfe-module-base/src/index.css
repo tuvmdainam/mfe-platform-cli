@@ -103,3 +103,17 @@ body {
   font-size: 36px;
   margin: 0;
 }
+
+.module-preview-alert {
+  max-width: 960px;
+  margin: 16px auto 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #f59e0b;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.module-preview-alert p {
+  margin: 6px 0 0;
+}
