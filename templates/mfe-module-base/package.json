@@ -1,37 +1,57 @@
 {
   "name": "__MODULE_NAME__",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "MFE remote module - __MODULE_TITLE__",
   "mfeName": "__MFE_SCOPE__",
-  "mfePort": __MFE_PORT__,
+  "mfePort": "__MFE_PORT__",
   "scripts": {
-    "start": "webpack serve --mode development",
-    "build": "webpack --mode production"
+    "start": "webpack serve --mode development --env standalone",
+    "start:plain": "webpack serve --mode development --env standalone --env plain",
+    "start:federated": "webpack serve --mode development --env federated",
+    "typecheck": "tsc --noEmit",
+    "build": "webpack --mode production --env federated",
+    "standalone": "webpack serve --mode development --env standalone",
+    "build:standalone": "webpack --mode production --env standalone"
   },
   "dependencies": {
+    "@sth87/shadcn-design-system": "0.1.1",
+    "@tanstack/react-query": "5.99.0",
     "axios": "^1.7.9",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "react-router-dom": "^6.20.0"
+    "react": "__REACT_VERSION__",
+    "react-dom": "__REACT_VERSION__",
+    "react-router-dom": "^6.20.0",
+    "@dnu/mfe-shell-runtime": "git+ssh://git@git.dnu.edu.vn/dnu/mfe-shell-app.git#shell-runtime-v0.1.2",
+    "lucide-react": "0.546.0"
   },
   "overrides": {
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react": "__REACT_VERSION__",
+    "react-dom": "__REACT_VERSION__"
   },
   "devDependencies": {
     "@babel/core": "^7.26.0",
     "@babel/preset-env": "^7.26.0",
     "@babel/preset-react": "^7.26.3",
+    "@babel/preset-typescript": "^7.26.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
     "autoprefixer": "^10.4.20",
     "babel-loader": "^9.2.1",
     "css-loader": "^7.1.2",
+    "cross-env": "^7.0.3",
+    "dotenv-webpack": "^9.0.0",
     "html-webpack-plugin": "^5.6.3",
     "postcss": "^8.5.1",
     "postcss-loader": "^8.1.1",
     "style-loader": "^4.0.0",
-    "tailwindcss": "^3.4.17",
+    "@tailwindcss/postcss": "^4.2.4",
+    "tailwindcss": "^4.2.4",
+    "typescript": "^5.8.3",
     "webpack": "^5.97.1",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^5.2.0"
+  },
+  "engines": {
+    "node": ">=22.14.0"
   }
 }
