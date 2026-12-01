@@ -1,6 +1,6 @@
 {
   "name": "@tuvmdainam/mfe-cli",
-  "version": "1.0.2",
+  "version": "1.0.18",
   "description": "Scaffold CLI for Micro Frontend modules",
   "type": "module",
   "bin": {
@@ -9,10 +9,12 @@
   "scripts": {
     "start": "node bin/mfe.js",
     "create": "node bin/mfe.js create",
-    "check": "node --check bin/mfe.js && node --check src/utils.js && node --check src/create-module.js"
+    "check": "node --check bin/mfe.js && node --check src/utils.js && node --check src/create-module.js && node --check src/integrate.js && node --check src/auto-mount.js",
+    "test": "node --test test/*.test.js"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "repository": {
     "type": "git",
@@ -27,5 +29,11 @@
   "engines": {
     "node": ">=18"
   },
-  "license": "DNU"
+  "license": "DNU",
+  "dependencies": {
+    "@babel/parser": "^7.26.0",
+    "@babel/traverse": "^7.26.0",
+    "@babel/generator": "^7.26.0",
+    "@babel/types": "^7.26.0"
+  }
 }

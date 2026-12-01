@@ -75,7 +75,9 @@ export function replacePlaceholdersInFile(filePath, placeholders) {
   ])
 
   const extension = path.extname(filePath)
-  if (!textExtensions.has(extension) && path.basename(filePath) !== '.env.example') {
+  const fileName = path.basename(filePath)
+  const isDotEnvFile = fileName === '.env' || fileName === '.env.example'
+  if (!textExtensions.has(extension) && !isDotEnvFile) {
     return
   }
 
