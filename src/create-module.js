@@ -290,6 +290,7 @@ export async function createModule(argv) {
     `REACT_APP_BACKEND_URL=${networkConfig.overrideBackendUrl}`,
     'REACT_APP_TENANT_DOMAIN=',
     'REACT_APP_MFE_AUTH_ENV=production',
+    'REACT_APP_OPENAPI_URL=',
     `PUBLIC_URL=${networkConfig.overridePublicUrl}`,
     '',
   ].join('\n')
