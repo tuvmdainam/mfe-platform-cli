@@ -20,7 +20,7 @@
     "react": "__REACT_VERSION__",
     "react-dom": "__REACT_VERSION__",
     "react-router-dom": "^6.20.0",
-    "@dnu/mfe-shell-runtime": "git+ssh://git@git.dnu.edu.vn/dnu/mfe-shell-app.git#shell-runtime-v0.1.7",
+    "@dnu/mfe-shell-runtime": "git+ssh://git@git.dnu.edu.vn/dnu/mfe-shell-app.git#shell-runtime-v0.1.10",
     "lucide-react": "0.546.0"
   },
   "overrides": {

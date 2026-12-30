@@ -1,3 +1,4 @@
+import { developmentPreview, fetchPreview } from '@dnu/mfe-shell-runtime/preview'
 import { resolveBackendUrl, resolveShellUrl } from './runtimeConfig'
 
 type ApiRequestOptions = {
@@ -270,13 +271,17 @@ const createStandaloneApi = (): StandaloneApiClient => {
     const qs = params ? `?${new URLSearchParams(params as Record<string, string>).toString()}` : ''
     const requestUrl = `${routeTarget.baseUrl}${requestPath}${qs}`
 
-    let token: string | null = getCookie(ACCESS_TOKEN_COOKIE_KEY)
+    const preview = developmentPreview()
+    const send = (url: string, init: RequestInit) => preview
+      ? fetchPreview(url, init, [backendBaseUrl, openApiBaseUrl])
+      : fetch(url, init)
+    let token: string | null = preview ? preview.getToken() : getCookie(ACCESS_TOKEN_COOKIE_KEY)
     if (!token && !shouldSkipAuthRecovery(requestPath)) {
       token = await requestRefreshToken()
     }
 
     const performRequest = (currentToken: string | null) =>
-      fetch(requestUrl, {
+      send(requestUrl, {
         method,
         headers: {
           'Content-Type': 'application/json',
@@ -320,6 +325,7 @@ const createStandaloneApi = (): StandaloneApiClient => {
     put: (path, data, options) => request('PUT', path, { ...(options || {}), data }),
     delete: (path, options) => request('DELETE', path, options),
     bootstrapAuth: async () => {
+      if (developmentPreview()) return true
       hydrateTokensFromUrl()
       if (isRunningInsideShellOrigin()) return true
       if (getCookie(ACCESS_TOKEN_COOKIE_KEY)) {
@@ -341,7 +347,7 @@ const createStandaloneApi = (): StandaloneApiClient => {
 const standaloneApiClient = createStandaloneApi()
 let apiClient: ApiClient = standaloneApiClient
 
-if (isRunningInsideShellOrigin()) {
+if (!developmentPreview() && isRunningInsideShellOrigin()) {
   try {
     const mod = require('shell/api') as { default?: ApiClient }
     apiClient = (mod.default || mod) as ApiClient
