@@ -162,4 +162,4 @@ src/
 
 Thư viện chung được cài qua SSH từ tag trong repo `dnu/mfe-shell-app`. Máy dev và build worker cần quyền SSH đọc repo này.
 
-For standalone on localhost, set `REACT_APP_MFE_AUTH_ENV=development` to use a Dev session for the business APIs registered for this module. Production is the default. Business API URLs remain independently configured.
+For standalone on localhost, set `REACT_APP_MFE_AUTH_ENV=development` and configure REACT_APP_OPENAPI_URL for a trusted Test gateway. Runtime 0.1.7 defaults to Test BPMS when that URL is absent. Restart the dev server after changes. Authentication defaults to production.
