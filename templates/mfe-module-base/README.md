@@ -162,4 +162,4 @@ src/
 
 Thư viện chung được cài qua SSH từ tag trong repo `dnu/mfe-shell-app`. Máy dev và build worker cần quyền SSH đọc repo này.
 
-For standalone on localhost, set `REACT_APP_MFE_AUTH_ENV=development` and configure REACT_APP_OPENAPI_URL for a trusted Test gateway. Runtime 0.1.7 defaults to Test BPMS when that URL is absent. Restart the dev server after changes. Authentication defaults to production.
+For standalone on localhost, set `REACT_APP_MFE_AUTH_ENV=development` and configure REACT_APP_OPENAPI_URL for a trusted Test gateway. Runtime 0.1.11 discovers trusted HTTPS bases from REACT_APP_OPENAPI_URL, REACT_APP_BACKEND_<name>_URL, REACT_APP_API_<name>_URL, REACT_APP_<name>_API_URL, REACT_APP_<name>_SERVICE_URL and REACT_APP_ASSISTANT_URL. Reserve these variables for trusted APIs. Pass serviceUrl to the shared client. For SDKs use getCurrentAccessToken() from src/lib/api. A missing local Test session returns null. Restart the dev server after changes. Authentication defaults to production.

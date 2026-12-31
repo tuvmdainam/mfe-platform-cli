@@ -1,4 +1,4 @@
-import { developmentPreview, fetchPreview } from '@dnu/mfe-shell-runtime/preview'
+import { developmentPreview, fetchPreview, getCurrentAccessToken } from '@dnu/mfe-shell-runtime/preview'
 import { resolveBackendUrl, resolveShellUrl } from './runtimeConfig'
 
 type ApiRequestOptions = {
@@ -273,9 +273,9 @@ const createStandaloneApi = (): StandaloneApiClient => {
 
     const preview = developmentPreview()
     const send = (url: string, init: RequestInit) => preview
-      ? fetchPreview(url, init, [backendBaseUrl, openApiBaseUrl])
+      ? fetchPreview(url, init)
       : fetch(url, init)
-    let token: string | null = preview ? preview.getToken() : getCookie(ACCESS_TOKEN_COOKIE_KEY)
+    let token: string | null = preview ? getCurrentAccessToken() : getCookie(ACCESS_TOKEN_COOKIE_KEY)
     if (!token && !shouldSkipAuthRecovery(requestPath)) {
       token = await requestRefreshToken()
     }
@@ -361,3 +361,5 @@ export const bootstrapStandaloneAuth = async (): Promise<boolean> => {
 }
 
 export default apiClient
+
+export { getCurrentAccessToken }
