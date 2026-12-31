@@ -8,7 +8,7 @@ Dùng Node.js 22 LTS (từ 22.14) trở lên để cài và build module đượ
 
 ### Thay đổi trong 1.0.13
 
-- Template TypeScript dùng `@dnu/mfe-shell-runtime` 0.1.1 cho header, sidebar và thông báo, đồng bộ với các module hiện tại.
+- Template TypeScript dùng `@dnu/mfe-shell-runtime` 0.1.11 cho header, sidebar và thông báo, đồng bộ với các module hiện tại.
 - `npm start` chạy standalone; `npm run start:federated` chạy remote trong Shell; `npm run build` tạo bản federation cho worker.
 - Standalone dùng React local và đăng nhập qua Shell; menu, tenant và quyền lấy từ backend MFE.
 - Khai báo `REACT_APP_TENANT_DOMAIN` bằng domain đã gán module khi dùng backend live với UI local.
